@@ -1,0 +1,189 @@
+# ============================================================
+# AI Daily Digest — Configuration
+# ============================================================
+# This is the ONLY file you need to edit.
+# Change the fields below to match your interests, then run
+# `python setup_workflows.py` to generate GitHub Actions workflows.
+# ============================================================
+
+# ------------------------------------------------------------
+# General Settings
+# ------------------------------------------------------------
+general:
+  # Language for AI-generated summaries
+  # Options: "English", "Chinese", "Spanish", "Japanese", "Korean", "French", "German", etc.
+  language: "English"
+
+  # Your timezone (used for display in emails, not for scheduling)
+  timezone: "US/Eastern"
+
+# ------------------------------------------------------------
+# News Digest
+# ------------------------------------------------------------
+news:
+  # Set to false to disable news digest
+  enabled: true
+
+  # Number of news items per email
+  count: 10
+
+  # Summary style: "brief" (2-3 sentences each) or "detailed" (full paragraph each)
+  style: "brief"
+
+  # Cron schedule in UTC (use https://crontab.guru to convert)
+  # Examples:
+  #   "0 11 * * *" = 6:00 AM US Eastern (EST)
+  #   "0 12 * * *" = 7:00 AM US Eastern (EST)
+  #   "0 7 * * *"  = 7:00 AM UTC / 8:00 AM CET
+  schedule: "0 11 * * *"
+
+  # Optional keywords to prioritize relevant news
+  # Leave empty [] to include everything
+  keywords:
+    - "climate"
+    - "energy"
+    - "carbon"
+    - "emissions"
+    - "sustainability"
+
+  # RSS feed sources, grouped by category
+  # Format:
+  #   Category Name:
+  #     - name: "Display Name"
+  #       url: "RSS feed URL"
+  categories:
+    # ---- EXAMPLE: Climate Policy Researcher ----
+    # Replace these with your own sources
+    
+    Global News:
+      - name: "Reuters Environment"
+        url: "https://www.reuters.com/arc/outboundfeeds/taxonomy/topic/climate-environment/?outputType=xml"
+      - name: "BBC Science & Environment"
+        url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+      - name: "The Guardian Environment"
+        url: "https://www.theguardian.com/environment/rss"
+      - name: "NPR Climate"
+        url: "https://feeds.npr.org/1025/rss.xml"
+
+    Industry & Policy:
+      - name: "Carbon Brief"
+        url: "https://www.carbonbrief.org/feed"
+      - name: "E&E News"
+        url: "https://www.eenews.net/feed/"
+      - name: "Climate Home News"
+        url: "https://www.climatechangenews.com/feed/"
+
+    Think Tanks:
+      - name: "Brookings Planet Policy"
+        url: "https://www.brookings.edu/topic/climate-energy/feed/"
+      - name: "WRI Insights"
+        url: "https://www.wri.org/rss.xml"
+      - name: "RMI"
+        url: "https://rmi.org/feed/"
+
+    International Organizations:
+      - name: "World Bank Climate"
+        url: "https://blogs.worldbank.org/en/climatechange/rss.xml"
+      - name: "IEA News"
+        url: "https://www.iea.org/rss/news.xml"
+
+# ------------------------------------------------------------
+# Paper Digests
+# ------------------------------------------------------------
+# You can configure MULTIPLE paper digests.
+# Each one becomes a separate daily email with its own schedule.
+papers:
+  digests:
+    # ---- PAPER DIGEST 1: Core Field ----
+    - name: "Climate Policy"
+      enabled: true
+      count: 8
+      schedule: "30 11 * * *"   # 6:30 AM ET
+      color: "orange"            # orange | blue | purple | green | red
+
+      # Journals whose papers appear first
+      priority_journals:
+        - "Nature Climate Change"
+        - "Global Environmental Change"
+
+      # Journal RSS feeds, grouped by category
+      journals:
+        Core Journals:
+          - name: "Nature Climate Change"
+            url: "https://www.nature.com/nclimate.rss"
+          - name: "Global Environmental Change"
+            url: "https://rss.sciencedirect.com/publication/science/09593780"
+          - name: "Energy Policy"
+            url: "https://rss.sciencedirect.com/publication/science/03014215"
+          - name: "Climatic Change"
+            url: "https://link.springer.com/search.rss?search-within=Journal&facet-journal-id=10584&query="
+
+        Environmental Science:
+          - name: "Environmental Science & Technology"
+            url: "https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=esthag"
+          - name: "Environmental Research Letters"
+            url: "https://iopscience.iop.org/journal/rss/1748-9326"
+
+        Economics:
+          - name: "Energy Economics"
+            url: "https://rss.sciencedirect.com/publication/science/01onal40"
+          - name: "Journal of Environmental Economics and Management"
+            url: "https://rss.sciencedirect.com/publication/science/00950696"
+
+    # ---- PAPER DIGEST 2: Methods / Interdisciplinary ----
+    - name: "Methods & Data Science"
+      enabled: true
+      count: 5
+      schedule: "0 12 * * *"    # 7:00 AM ET
+      color: "blue"
+
+      priority_journals: []      # No priority — balanced selection
+
+      journals:
+        Quantitative Methods:
+          - name: "Journal of Econometrics"
+            url: "https://rss.sciencedirect.com/publication/science/03044076"
+          - name: "Ecological Economics"
+            url: "https://rss.sciencedirect.com/publication/science/09218009"
+
+        Data Science:
+          - name: "EPJ Data Science"
+            url: "https://epjdatascience.springeropen.com/articles/most-recent/rss.xml"
+          - name: "arXiv cs.CY"
+            url: "https://rss.arxiv.org/rss/cs.CY"
+
+      # Keywords to filter arXiv/preprint sources (other journals are not filtered)
+      arxiv_keywords:
+        - "climate"
+        - "energy"
+        - "environment"
+        - "policy"
+        - "econometrics"
+
+    # ---- ADD MORE DIGESTS HERE ----
+    # Copy the template above and customize for additional fields.
+
+# ------------------------------------------------------------
+# Research Context (for personalized paper relevance analysis)
+# ------------------------------------------------------------
+# The AI uses this to write "Relevance to Your Work" for each paper.
+# Be specific — the more detail you give, the better the recommendations.
+research_context:
+  role: "PhD student in Environmental Economics at UC Berkeley"
+
+  topics:
+    - "Carbon pricing mechanisms and emissions trading systems"
+    - "Climate policy modeling using integrated assessment models"
+    - "Energy transition pathways in developing economies"
+    - "International climate agreements and cooperation"
+
+  current_projects:
+    - "Dissertation: Evaluating the effectiveness of carbon border adjustment mechanisms"
+    - "Working paper: Comparing ETS design and outcomes in EU vs China"
+    - "Research assistant: Modeling renewable energy adoption under different subsidy regimes"
+
+  methods:
+    - "Econometrics (DiD, synthetic control, RDD)"
+    - "CGE modeling, input-output analysis"
+    - "Text analysis of policy documents"
+    - "Survey design and analysis"
